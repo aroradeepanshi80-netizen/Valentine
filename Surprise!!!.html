@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: pink;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Comic Sans MS', cursive;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 360px;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #d10068;
+            margin-bottom: 30px;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 10px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .yes {
+            background-color: red;
+            color: white;
+        }
+
+        .no {
+            background-color: #ffb6c1;
+        }
+
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <button class="yes" onclick="yesClicked()">Yes 😍</button>
+    <button class="no" id="noBtn" onclick="noClicked()">No 🙈</button>
+</div>
+
+<script>
+    const followUpOptions = [
+        "Why? 🤔",
+        "Are you sure? 🥺",
+        "But I like you 💕",
+        "Can we talk about it? 😌",
+        "What if I bring chocolates? 🍫",
+        "And flowers? 🌹",
+        "I promise I’ll try harder 😇",
+        "Give me one chance 🥹",
+        "Just think once more 🤍",
+        "Everyone thinks we’re cute 😍",
+        "Imagine us together 💑",
+        "Okay last question 🙃",
+        "You know you want to say yes 😌❤️"
+    ];
+
+    let index = 0;
+    let firstNoClicked = false;
+    const noBtn = document.getElementById("noBtn");
+
+    function noClicked() {
+        if (!firstNoClicked) {
+            firstNoClicked = true;
+            noBtn.innerText = followUpOptions[index];
+        } else {
+            index++;
+            if (index < followUpOptions.length) {
+                noBtn.innerText = followUpOptions[index];
+            } else {
+                noBtn.innerText = "Say YES now 😌❤️";
+            }
+        }
+    }
+
+    function yesClicked() {
+        document.querySelector("h1").innerText =
+            "YAYYYY! Happy Valentine’s Day 💖💖💖";
+        noBtn.style.display = "none";
+    }
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+</script>
+
+</body>
+</html>
